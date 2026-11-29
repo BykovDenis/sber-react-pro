@@ -1,9 +1,0 @@
-.task-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 20px;
-  max-width: 300px;
-  padding-left: 0;
-}
