@@ -1,8 +1,8 @@
 import type {Task} from 'entities/task';
-import {useEffect, useMemo, useState} from 'react';
+import { useMemo, useState} from 'react';
 import type {Filter} from 'features/task-list';
 
-const tasksInitial: Promise<Task[]> = Promise.resolve([
+const tasksInitial: Task[] = [
   {
     id: 'first',
     title: 'Первая задача',
@@ -23,9 +23,11 @@ const tasksInitial: Promise<Task[]> = Promise.resolve([
     title: 'Четвертая задача',
     completed: false
   },
-]);
+];
 
-export function useTasks(initial: Task[]): {
+
+
+export function useTasks(initial: Task[] = tasksInitial): {
   tasks: Task[];                   // отфильтрованные задачи
   filter: Filter;                  // текущий фильтр
   setFilter: (f: Filter) => void;  // смена фильтра
@@ -34,12 +36,6 @@ export function useTasks(initial: Task[]): {
 
   const [tasks, setTasks] = useState<Task[]>(initial);
   const [filter, setHookFilter] = useState<Filter>('all');
-
-  useEffect(() => {
-    tasksInitial.then(loadedTasks => {
-      setTasks(loadedTasks);
-    });
-  }, []);
 
   const setFilter = (f: Filter) => {
     setHookFilter(f);

@@ -5,7 +5,7 @@ import {type Filter, useTasks} from 'features/task-list';
 import {TasksFilters} from 'features/task-list/ui/TasksFilters.tsx';
 
 export const TaskList: React.FunctionComponent = () => {
-  const {tasks, filter, removeTask, setFilter} = useTasks([]);
+  const {tasks, filter, removeTask, setFilter} = useTasks();
 
   const onFilterChange = (filterName: Filter) => {
     setFilter(filterName);
