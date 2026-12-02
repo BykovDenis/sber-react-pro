@@ -12,14 +12,14 @@
 }
 
 .button:active {
-  outline: 1px solid white;
+  outline: 1px solid var(--primary-main-color);
 }
 
 .button svg {
-  stroke: white;
+  stroke: var(--primary-main-color);
 }
 
 
 .button:hover svg {
-  fill: white;
+  fill: var(--primary-main-color);
 }

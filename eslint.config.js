@@ -39,7 +39,7 @@ export default [
       },
       'import/resolver': {
         typescript: {
-          project: ['./tsconfig.app.json', './tsconfig.node.json'],
+          project: './tsconfig.json',
         },
       },
 
@@ -60,15 +60,27 @@ export default [
       ...react.configs['jsx-runtime'].rules,
       ...importPlugin.configs.recommended.rules,
 
-      'boundaries/element-types': [
+      'boundaries/dependencies': [
         'error',
         {
           default: 'disallow',
-          rules: [
-            { from: 'features', allow: ['shared', 'entities'] },
-            { from: 'entities', allow: ['shared'] },
-            { from: 'widgets', allow: ['shared', 'features', 'entities'] },
-            { from: 'pages', allow: ['widgets', 'features', 'entities', 'shared'] },
+          policies: [
+            {
+              from: { element: { type: 'features' } },
+              allow: [{ to: { element: { type: ['shared', 'entities'] } } }],
+            },
+            {
+              from: { element: { type: 'entities' } },
+              allow: [{ to: { element: { type: 'shared' } } }],
+            },
+            {
+              from: { element: { type: 'widgets' } },
+              allow: [{ to: { element: { type: ['shared', 'features', 'entities'] } } }],
+            },
+            {
+              from: { element: { type: 'pages' } },
+              allow: [{ to: { element: { type: ['widgets', 'features', 'entities', 'shared'] } } }],
+            },
           ],
         },
       ],
