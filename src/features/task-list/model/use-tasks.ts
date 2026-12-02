@@ -1,5 +1,5 @@
 import type {Task} from 'entities/task';
-import { useMemo, useState} from 'react';
+import {useCallback, useMemo, useState} from 'react';
 import type {Filter} from 'features/task-list';
 
 const tasksInitial: Task[] = [
@@ -32,18 +32,24 @@ export function useTasks(initial: Task[] = tasksInitial): {
   filter: Filter;                  // текущий фильтр
   setFilter: (f: Filter) => void;  // смена фильтра
   removeTask: (id: string) => void; // удаление задачи по ID
+  changeStatusTask: (id: string, isCompleted: boolean) => void; // изменение состояния задачи по ID
 } {
 
   const [tasks, setTasks] = useState<Task[]>(initial);
-  const [filter, setHookFilter] = useState<Filter>('all');
+  const [filter, setFilter] = useState<Filter>('all');
 
-  const setFilter = (f: Filter) => {
-    setHookFilter(f);
-  }
-
-  const removeTask = (id: string) => {
+  const removeTask = useCallback((id: string) => {
     setTasks((tasks: Task[]) => tasks?.filter((task: Task) => task.id !== id) ?? []);
-  }
+  }, []);
+
+  const changeStatusTask = useCallback((id: string,isCompleted: boolean) => {
+    setTasks((tasks: Task[]) => tasks?.map((task: Task) => {
+      if (task.id === id) {
+        return { ...task, completed: isCompleted };
+      }
+      return task;
+    }) ?? []);
+  }, []);
 
   const tasksFiltered = useMemo(() => tasks.filter((task: Task) => {
     if (filter === 'all') {
@@ -55,10 +61,13 @@ export function useTasks(initial: Task[] = tasksInitial): {
     }
   }), [tasks, filter]);
 
+
+
   return {
     tasks: tasksFiltered,
     filter,
     setFilter,
-    removeTask
+    removeTask,
+    changeStatusTask
   }
 }

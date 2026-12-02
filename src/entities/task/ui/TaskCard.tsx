@@ -1,18 +1,20 @@
 import type {Task} from 'entities/task';
 import styles from './TaskCard.module.css';
 import {RemoveButton} from 'shared/ui/RemoveButton';
+import {memo} from 'react';
+import {Checkbox} from 'shared/ui/Checkbox';
 
 type TaskCard = Task & {
   onTaskRemove: (id: string) => void;
+  onStatusTaskChange: (id: string, isCompleted: boolean) => void;
 }
 
-
-export const TaskCard: React.FunctionComponent<TaskCard> = (props: TaskCard) => {
-  return (<li className={styles['task-card']} id={props.id}>
-    <p>{props.title}</p>
+export const TaskCard: React.FunctionComponent<TaskCard> = memo(function TaskCard(props: TaskCard) {
+  return (<li className={styles['task-card']}>
+    <label className={styles.label} htmlFor={props.id}>{props.title}</label>
     <div className={styles['actions-container']}>
-      <p><input type="checkbox" checked={props.completed}/></p>
-      <p><RemoveButton onTaskRemove={props.onTaskRemove} id={props.id} /></p>
+      <Checkbox checked={props.completed} id={props.id} name={props.id} onChange={props.onStatusTaskChange} />
+      <RemoveButton onTaskRemove={props.onTaskRemove} id={props.id} />
     </div>
   </li>)
-}
+});
