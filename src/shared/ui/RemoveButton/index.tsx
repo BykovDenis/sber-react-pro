@@ -1,8 +1,8 @@
 import styles from './index.module.css';
 
 type RemoveButtonProps = {
-  onTaskRemove?: (id: string) => void;
-  id: string;
+  onTaskRemove?: (id: number) => void;
+  id: number;
 }
 
 export const RemoveButton: React.FunctionComponent<RemoveButtonProps> = (props: RemoveButtonProps) => {
@@ -11,7 +11,7 @@ export const RemoveButton: React.FunctionComponent<RemoveButtonProps> = (props: 
     const element = evt.currentTarget;
     const { id } = element.dataset;
     if (id !== undefined) {
-      props.onTaskRemove?.(id);
+      props.onTaskRemove?.(Number(id));
     }
   }
 
