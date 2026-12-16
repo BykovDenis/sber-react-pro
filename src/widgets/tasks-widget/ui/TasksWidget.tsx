@@ -5,7 +5,7 @@ export const TasksWidget: React.FunctionComponent = () => {
 
   return <>
     <div className={styles['task-list-container']}>
-      <TaskList />
+        <TaskList />
     </div>
   </>
 }

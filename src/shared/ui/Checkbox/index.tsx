@@ -3,8 +3,8 @@ import styles from './Checkbox.module.css';
 
 type CheckboxProps = {
   checked: boolean,
-  onChange?: (id: string, checked: boolean) => void,
-  id: string,
+  onChange?: (id: number, checked: boolean) => void,
+  id: number,
   name: string
 }
 
@@ -18,6 +18,6 @@ export const Checkbox: FunctionComponent<CheckboxProps> = (props: CheckboxProps)
   }
 
   return <>
-    <input className={styles.checkbox} type="checkbox" id={props.id} name={props.name} onChange={onCheckboxClick} checked={props.checked}/>
+    <input className={styles.checkbox} type="checkbox" id={props.id.toString()} name={props.name} onChange={onCheckboxClick} checked={props.checked}/>
   </>
 }
