@@ -1,6 +1,7 @@
 import {FilterButton} from 'shared/ui/FilterButton';
 import type {Filter} from '../model/filter';
 import {memo} from 'react';
+import FlexContainer from '@dbykov-ui-kit/core/flex-container';
 
 const filters: Filter[] = ['all', 'completed', 'incomplete'];
 
@@ -12,7 +13,7 @@ type TasksFiltersProps = {
 
 export const TasksFilters: React.FunctionComponent<TasksFiltersProps> = memo(function TasksFilters(props: TasksFiltersProps) {
   return (
-    <div>
+    <FlexContainer>
       {filters.map(filter => {
         const onTaskChange = ()=> {
           props.onFilterChange(filter);
@@ -23,6 +24,6 @@ export const TasksFilters: React.FunctionComponent<TasksFiltersProps> = memo(fun
           </FilterButton>
         );
       })}
-    </div>
+    </FlexContainer>
   )
 });

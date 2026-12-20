@@ -4,7 +4,7 @@ import styles from './TaskWidget.module.css';
 export const TasksWidget: React.FunctionComponent = () => {
 
   return <>
-    <div className={styles['task-list-container']}>
+    <div className={styles.taskListContainer}>
         <TaskList />
     </div>
   </>

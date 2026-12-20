@@ -3,13 +3,12 @@ import {createRoot} from 'react-dom/client'
 import './index.css'
 import App from 'app/App'
 import 'reseter.css';
-import {store} from 'app/store.ts';
-import {Provider} from 'react-redux';
+import {AppProviders} from 'app/providers/app-providers.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Provider store={store}>
+    <AppProviders>
       <App/>
-    </Provider>
+    </AppProviders>
   </StrictMode>,
 )
