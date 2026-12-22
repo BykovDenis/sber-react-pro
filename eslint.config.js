@@ -98,4 +98,11 @@ export default [
       ],
     },
   },
+  {
+    // Lesson 5 reads the previous input value from a ref during render.
+    files: ['src/features/ref-examples/ui/previous-input.tsx'],
+    rules: {
+      'react-hooks/refs': 'off',
+    },
+  },
 ];
