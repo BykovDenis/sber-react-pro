@@ -66,6 +66,18 @@ export default [
           default: 'disallow',
           policies: [
             {
+              from: { element: { type: 'app' } },
+              allow: [
+                {
+                  to: {
+                    element: {
+                      type: ['pages', 'widgets', 'features', 'entities', 'shared']
+                    }
+                  }
+                }
+              ],
+            },
+            {
               from: { element: { type: 'features' } },
               allow: [{ to: { element: { type: ['shared', 'entities'] } } }],
             },

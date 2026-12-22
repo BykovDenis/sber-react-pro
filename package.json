@@ -22,12 +22,16 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@dbykov-ui-kit/core": "0.8.1",
+    "@dbykov-ui-kit/icon": "1.2.0",
     "classnames": "2.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-hook-form": "7.93.0"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
+    "@hookform/resolvers": "7.0.22",
     "@reduxjs/toolkit": "2.16.0",
     "@types/node": "26.6.6",
     "@types/react": "19.3.0",
@@ -51,7 +55,9 @@
     "reseter.css": "3.0.1",
     "typescript": "~6.0.3",
     "typescript-eslint": "8.73.0",
-    "vite": "8.4.0"
+    "vite": "8.4.0",
+    "vite-plugin-static-copy": "4.1.1",
+    "zod": "4.6.7"
   },
   "engines": {
     "node": ">= 26"

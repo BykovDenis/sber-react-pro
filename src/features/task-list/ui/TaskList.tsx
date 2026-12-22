@@ -1,8 +1,8 @@
 import {type Task } from 'entities/task';
 import {TaskCard} from 'entities/task';
-import styles from './TaskList.module.css';
 import { useTasks} from 'features/task-list';
 import {TasksFilters} from 'features/task-list/ui/TasksFilters.tsx';
+import List from '@dbykov-ui-kit/core/list';
 
 export const TaskList: React.FunctionComponent = () => {
 
@@ -10,10 +10,10 @@ export const TaskList: React.FunctionComponent = () => {
 
   return <>
     <TasksFilters activeFilter={filter} onFilterChange={setFilter}/>
-    <ul className={styles['task-list']}>
+    <List type="list">
       {tasks?.map((task: Task ) =>
         <TaskCard key={task.id} id={task.id} title={task.title} completed={task.completed} onTaskRemove={removeTask} onStatusTaskChange={changeStatusTask} />
       ) ?? []}
-    </ul>
+    </List>
   </>
 }

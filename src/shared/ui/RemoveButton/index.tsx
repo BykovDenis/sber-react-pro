@@ -1,4 +1,6 @@
-import styles from './index.module.css';
+import IconButton from '@dbykov-ui-kit/core/icon-button';
+import {useTheme} from '@dbykov-ui-kit/core/styles';
+import {RemoveIcon} from 'shared/ui/RemoveIcon';
 
 type RemoveButtonProps = {
   onTaskRemove?: (id: number) => void;
@@ -6,6 +8,7 @@ type RemoveButtonProps = {
 }
 
 export const RemoveButton: React.FunctionComponent<RemoveButtonProps> = (props: RemoveButtonProps) => {
+  const theme = useTheme();
 
   const onRemoveBtnClick = (evt: React.MouseEvent<HTMLButtonElement>) => {
     const element = evt.currentTarget;
@@ -15,10 +18,7 @@ export const RemoveButton: React.FunctionComponent<RemoveButtonProps> = (props: 
     }
   }
 
-  return <button className={styles.button} onClick={onRemoveBtnClick} data-id={props.id}>
-    <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" focusable="false">
-      <path fillRule="evenodd" clipRule="evenodd"
-            d="M18.3 5.71a.996.996 0 0 0-1.41 0L12 10.59 7.11 5.7A.996.996 0 1 0 5.7 7.11L10.59 12 5.7 16.89a.996.996 0 1 0 1.41 1.41L12 13.41l4.89 4.89a.996.996 0 1 0 1.41-1.41L13.41 12l4.89-4.89c.38-.38.38-1.02 0-1.4Z"/>
-    </svg>
-  </button>
+  return <IconButton variant="text" onClick={onRemoveBtnClick} data-id={props.id} color={theme.palette.primary.main}>
+    <RemoveIcon />
+  </IconButton>
 }

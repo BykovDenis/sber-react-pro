@@ -1,0 +1,12 @@
+.list-item {
+  margin: 0 0 15px 0;
+  background-color: transparent;
+}
+
+.list-item::after {
+  background-color: transparent !important;
+}
+
+.registration-form {
+  width: 100%;
+}

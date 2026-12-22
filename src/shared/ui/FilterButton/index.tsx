@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import styles from './index.module.css';
 import cn from 'classnames';
+import Button from '@dbykov-ui-kit/core/button';
 
 type FilterButtonProps = {
   children: ReactNode;
@@ -12,10 +13,10 @@ export const FilterButton: React.FunctionComponent<FilterButtonProps> = (props: 
 
   const buttonStyles = cn({
     [styles.button]: true,
-    [styles['button-active']]: props.isActive,
+    [styles.buttonActive]: props.isActive,
   })
 
   return(
-    <button onClick={props.onClick} className={buttonStyles}>{props.children}</button>
+    <Button variant="text" onClick={props.onClick} className={buttonStyles}>{props.children}</Button>
   )
 }
