@@ -13,6 +13,13 @@ export const iconConfig: IconProps = {
 
 export const darkTheme: ITheme = {
   ...themes.dark,
+  palette: {
+    ...themes.dark.palette,
+    primary: {
+      ...themes.dark.palette.primary,
+      main: '#c084fc',
+    }
+  },
   mainBackgroundColor: 'var(--bg)',
   components: {
     ...themes.dark.components,

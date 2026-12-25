@@ -66,6 +66,10 @@ export default [
           default: 'disallow',
           policies: [
             {
+              from: { element: { type: 'shared' } },
+              allow: [{ to: { element: { type: 'shared' } } }],
+            },
+            {
               from: { element: { type: 'app' } },
               allow: [
                 {
