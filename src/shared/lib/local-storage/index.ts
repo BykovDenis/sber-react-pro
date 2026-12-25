@@ -1,0 +1,1 @@
+export { getDataFromLocalStorage, setDataToLocalStorage, removeDataFromLocalStorage } from './local-storage';

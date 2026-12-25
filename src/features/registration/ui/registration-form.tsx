@@ -41,8 +41,7 @@ export const RegistrationForm: FunctionComponent<RegistrationFormProps> = memo(f
   })
 
 
-  const onRegistrationFormSubmit: SubmitHandler<RegistrationFormValues> = (data: RegistrationFormValues) => {
-    console.log(data);
+  const onRegistrationFormSubmit: SubmitHandler<RegistrationFormValues> = () => {
     props.onSuccess('subscription');
   }
 

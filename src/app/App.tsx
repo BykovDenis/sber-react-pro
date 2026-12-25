@@ -1,11 +1,13 @@
 import './App.css';
-import {RefExamplePage} from 'pages/ref-example-page';
 import type {FunctionComponent} from 'react';
+import {Routes} from 'app/router/routes.tsx';
+import { ToastContainer } from 'react-toastify';
 
 const App: FunctionComponent = () => {
 
   return (<>
-    <RefExamplePage />
+    <Routes />
+    <ToastContainer theme="dark" />
   </>);
 }
 
